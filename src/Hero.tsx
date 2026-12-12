@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { CountUp, MaskLine } from './motion';
 import { FiGlobe } from 'react-icons/fi';
 import { NAV_ITEMS } from './nav';
 import { SOCIALS } from './socials';
@@ -59,7 +60,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
           ))}
         </nav>
         <div className="hero-avail eyebrow" style={{ color: 'var(--text-2)' }}>
-          Open to conversations <span className="spark">✦</span>
+          <span className="live-dot" aria-hidden /> Open to conversations <span className="spark twinkle">✦</span>
         </div>
       </div>
 
@@ -68,9 +69,9 @@ export default function Hero({ onScrollTo }: HeroProps) {
         <motion.div
           className="hero-word"
           aria-hidden
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
+          initial={{ clipPath: 'inset(100% 0 0 0)', y: 40 }}
+          animate={{ clipPath: 'inset(0% 0 -10% 0)', y: 0 }}
+          transition={{ duration: 1.2, ease: [0.7, 0, 0.2, 1] }}
         >
           <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMin meet">
             <text x="0" y="318" fontSize="412" textLength="1000" lengthAdjust="spacing">
@@ -95,11 +96,10 @@ export default function Hero({ onScrollTo }: HeroProps) {
             <motion.div className="hero-hello" {...rise(0.35)}>
               this is
             </motion.div>
-            <motion.h1 className="h-display hero-name" {...rise(0.45)}>
-              Prashanth
-              <br />
-              Sridhar
-            </motion.h1>
+            <h1 className="h-display hero-name">
+              <MaskLine delay={0.5}>Prashanth</MaskLine>
+              <MaskLine delay={0.62}>Sridhar</MaskLine>
+            </h1>
             <motion.div className="hero-title" {...rise(0.55)}>
               Multiplatform Engineer
               <br />& KMP Architect
@@ -128,13 +128,25 @@ export default function Hero({ onScrollTo }: HeroProps) {
 
           <div className="hero-right">
             <motion.div className="hero-motto" {...rise(0.6)}>
-              <span className="icon-circle">✦</span>
+              <span className="icon-circle spin-slow">✦</span>
               <div>
                 Compile once,
                 <br />
                 run everywhere.
                 <div className="hero-status" aria-live="polite">
-                  <b>now:</b> {STATUS_LINES[statusIdx]}
+                  <b>now:</b>{' '}
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={statusIdx}
+                      style={{ display: 'inline-block' }}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      {STATUS_LINES[statusIdx]}
+                    </motion.span>
+                  </AnimatePresence>
                   <span className="cursor" />
                 </div>
               </div>
@@ -143,7 +155,9 @@ export default function Hero({ onScrollTo }: HeroProps) {
             <motion.div className="stats" {...rise(0.75)}>
               {STATS.map((s) => (
                 <div key={s.num} className="stat">
-                  <span className="stat-num">{s.num}</span>
+                  <span className="stat-num">
+                    <CountUp value={s.num} delay={0.8} />
+                  </span>
                   <span className="stat-label">
                     {s.label[0]}
                     <br />

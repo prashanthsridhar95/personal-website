@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { EASE } from './anim';
+import { animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+
+/** Thin red bar at the very top that tracks scroll progress. */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden />;
+}
+
+/** Counts from 0 up to the number inside `value` (keeps prefix/suffix like "+" or "%"). */
+export function CountUp({ value, delay = 0 }: { value: string; delay?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  const match = value.match(/^(\D*)(\d+)(.*)$/);
+  const target = match ? Number(match[2]) : 0;
+  const [n, setN] = useState(reduce || !match ? target : 0);
+
+  useEffect(() => {
+    if (!inView || reduce || !target) return;
+    const controls = animate(0, target, {
+      duration: 1.4,
+      delay,
+      ease: EASE,
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, reduce, target, delay]);
+
+  if (!match) return <span ref={ref}>{value}</span>;
+  return (
+    <span ref={ref}>
+      {match[1]}
+      {n}
+      {match[3]}
+    </span>
+  );
+}
+
+/** Text line that slides up from behind a mask. */
+export function MaskLine({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  return (
+    <span className="mask-line">
+      <motion.span
+        style={{ display: 'inline-block' }}
+        initial={{ y: '105%' }}
+        animate={{ y: 0 }}
+        transition={{ delay, duration: 0.85, ease: EASE }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+/** Horizontal rule that draws itself in when scrolled into view. */
+export function DrawRule() {
+  return (
+    <motion.div
+      className="rule"
+      style={{ transformOrigin: 'left' }}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.1, ease: EASE }}
+    />
+  );
+}

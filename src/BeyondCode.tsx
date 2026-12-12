@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
+import { DrawRule } from './motion';
 import { SiLetterboxd } from 'react-icons/si';
 import type { ReactNode } from 'react';
 
@@ -73,7 +74,7 @@ export default function BeyondCode() {
     <div className="container">
       <div className="section-head">
         <h2 className="h-section">Beyond the Code</h2>
-        <div className="rule" />
+        <DrawRule />
         <span className="aside">Food · Films · Fandom</span>
       </div>
 

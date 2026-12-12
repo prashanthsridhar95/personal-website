@@ -1,6 +1,7 @@
+import { FiArrowUp } from 'react-icons/fi';
 import { SOCIALS } from './socials';
 
-export default function Footer() {
+export default function Footer({ onTop }: { onTop: () => void }) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -14,7 +15,9 @@ export default function Footer() {
             </a>
           ))}
         </div>
-        <span>React + TS · Fuelled by ☕</span>
+        <button className="to-top" onClick={onTop}>
+          Back to top <FiArrowUp size={14} />
+        </button>
       </div>
     </footer>
   );

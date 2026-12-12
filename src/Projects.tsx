@@ -9,6 +9,8 @@ import {
   DesignSystemVisual,
   GlobalSearchVisual,
 } from './visuals';
+import { DrawRule } from './motion';
+import { usePointerVars } from './anim';
 
 interface Project {
   title: string;
@@ -91,6 +93,7 @@ const PROJECTS: Project[] = [
 const FEATURED = 3;
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
+  const thumbRef = usePointerVars<HTMLDivElement>();
   return (
     <motion.article
       className="project"
@@ -101,7 +104,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ delay: (i % FEATURED) * 0.1, duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <div className={`thumb ${p.theme ?? ''}`}>
+      <div ref={thumbRef} className={`thumb ${p.theme ?? ''}`}>
         <div className="thumb-bar">
           <span>{p.brand}</span>
           <nav aria-hidden>
@@ -150,7 +153,7 @@ export default function Projects() {
     <div className="container">
       <div className="section-head">
         <h2 className="h-section">Selected Projects</h2>
-        <div className="rule" />
+        <DrawRule />
         <button className="arrow-link" onClick={() => setShowAll((s) => !s)} aria-expanded={showAll}>
           {showAll ? 'Show fewer' : 'View all projects'}
           <FiArrowRight size={18} style={{ transform: showAll ? 'rotate(-90deg)' : undefined, transition: 'transform 0.25s' }} />

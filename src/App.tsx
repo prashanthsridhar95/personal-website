@@ -1,4 +1,6 @@
 import { useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { ScrollProgress } from './motion';
 import Nav from './Nav';
 import Hero from './Hero';
 import Projects from './Projects';
@@ -20,7 +22,8 @@ function App() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <Nav onScrollTo={scrollTo} />
       <main>
         <section id="hero">
@@ -39,8 +42,8 @@ function App() {
           <Contact />
         </section>
       </main>
-      <Footer />
-    </>
+      <Footer onTop={() => scrollTo('hero')} />
+    </MotionConfig>
   );
 }
 

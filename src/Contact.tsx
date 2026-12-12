@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiMail, FiPhone, FiMapPin, FiSend, FiArrowRight } from 'react-icons/fi';
 import { FaLinkedinIn } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
+import { stagger, slideIn } from './anim';
 
 const LINKS = [
   { icon: <FiMail size={16} />, label: 'hello@prashanthsridhar.com', href: 'mailto:hello@prashanthsridhar.com' },
@@ -45,7 +46,7 @@ export default function Contact() {
         <h2 className="contact-title">
           Let's work
           <br />
-          together<span className="spark">✦</span>
+          together<span className="spark twinkle">✦</span>
         </h2>
         <p className="contact-lede">
           Got an idea, a project, or just want to debate the best biriyani in Coimbatore? I'm all ears.
@@ -58,9 +59,15 @@ export default function Contact() {
         </a>
       </motion.div>
 
-      <motion.ul className="contact-list" {...fade(0.1)}>
+      <motion.ul
+        className="contact-list"
+        variants={stagger(0.1)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: '-60px' }}
+      >
         {LINKS.map((l) => (
-          <li key={l.label}>
+          <motion.li key={l.label} variants={slideIn}>
             {l.href ? (
               <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
                 <span className="icon-circle">{l.icon}</span>
@@ -72,7 +79,7 @@ export default function Contact() {
                 {l.label}
               </span>
             )}
-          </li>
+          </motion.li>
         ))}
       </motion.ul>
 

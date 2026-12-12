@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { stagger, popIn, slideIn } from './anim';
 import { FiChevronRight, FiSearch, FiLayers, FiCode, FiSend, FiTrendingUp } from 'react-icons/fi';
 
 const ROLES = [
@@ -122,49 +123,69 @@ export default function Experience() {
 
         <div className="skills">
           <div className="sub">Skills</div>
-          <div className="skill-tags">
+          <motion.div
+            className="skill-tags"
+            variants={stagger(0.03)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-40px' }}
+          >
             {SKILLS.map((s) => (
-              <span key={s} className="tag">
+              <motion.span key={s} className="tag" variants={popIn} whileHover={{ y: -2 }}>
                 {s}
-              </span>
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
         </div>
       </motion.div>
 
       {/* Work process */}
       <motion.div className="band-col" {...fade} transition={{ ...fade.transition, delay: 0.1 }}>
         <h2 className="h-section">Work Process</h2>
-        <ol className="process">
+        <motion.ol
+          className="process"
+          variants={stagger(0.14)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-60px' }}
+        >
           {PROCESS.map((s, i) => (
-            <li key={s.title} className="step">
+            <motion.li key={s.title} className="step" variants={slideIn}>
               <span className="step-num">0{i + 1}</span>
               <span className="icon-circle">{s.icon}</span>
               <div>
                 <h4>{s.title}</h4>
                 <p>{s.text}</p>
               </div>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </motion.div>
 
       {/* Quote */}
       <motion.div className="band-col quote-col" {...fade} transition={{ ...fade.transition, delay: 0.2 }}>
         <div style={{ position: 'relative' }}>
-          <div className="quote-mark" aria-hidden>
+          <div className="quote-mark float" aria-hidden>
             “
           </div>
           <p className="quote-text">
             Good architecture is invisible — you only notice it when it's missing.
           </p>
-          <div className="quote-sign">Prashanth</div>
+          <motion.div
+            className="quote-sign"
+            initial={{ clipPath: 'inset(0 100% 0 0)' }}
+            whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5, duration: 1.4, ease: 'easeInOut' }}
+          >
+            Prashanth
+          </motion.div>
         </div>
         <div className="quote-foot">
           Let's build something
           <br />
           that scales.
-          <span className="spark">✦</span>
+          <span className="spark twinkle">✦</span>
         </div>
       </motion.div>
     </div>

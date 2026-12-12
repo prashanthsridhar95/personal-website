@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { CountUp, MaskLine } from './motion';
 import { FiGlobe } from 'react-icons/fi';
 import { NAV_ITEMS, RESUME_URL } from './nav';
@@ -40,6 +40,12 @@ const rise = (delay: number) => ({
 export default function Hero({ onScrollTo }: HeroProps) {
   const [statusIdx, setStatusIdx] = useState(0);
   const [hasPortrait, setHasPortrait] = useState(true);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const wordY = useTransform(scrollYProgress, [0, 1], ['0%', '45%']);
+  const wordScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const wordOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
 
   useEffect(() => {
     const id = setInterval(() => setStatusIdx((i) => (i + 1) % STATUS_LINES.length), 2800);
@@ -47,7 +53,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
   }, []);
 
   return (
-    <div className={`hero ${hasPortrait ? "" : "no-portrait"}`}>
+    <div ref={heroRef} className={`hero ${hasPortrait ? "" : "no-portrait"}`}>
       <div className="container hero-top">
         <div className="hero-role eyebrow">
           <div className="red">Member Technical Staff</div>
@@ -69,6 +75,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
         {/* The giant backdrop word — SVG textLength makes it span the container exactly */}
         <motion.div
           className="hero-word"
+          style={{ y: wordY, scale: wordScale, opacity: wordOpacity }}
           aria-hidden
           initial={{ clipPath: 'inset(100% -5% -20% -5%)', y: 40 }}
           animate={{ clipPath: 'inset(-20% -5% -20% -5%)', y: 0 }}
@@ -92,7 +99,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
         </motion.div>
         )}
 
-        <div className="container hero-grid">
+        <motion.div className="container hero-grid" style={{ y: contentY }}>
           <div className="hero-left">
             <motion.div className="hero-hello" {...rise(0.35)}>
               this is
@@ -176,7 +183,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
               ))}
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

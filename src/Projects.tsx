@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef, useState, type ReactNode } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { CountUp } from './motion';
 import { FiArrowRight } from 'react-icons/fi';
 import {
   ConfigDrivenVisual,
@@ -94,9 +95,14 @@ const FEATURED = 3;
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const thumbRef = usePointerVars<HTMLDivElement>();
+  const cardRef = useRef<HTMLElement>(null);
+  const inView = useInView(cardRef, { once: true, margin: '-80px' });
+  const d = (i % FEATURED) * 0.15;
   return (
     <motion.article
-      className="project"
+      ref={cardRef}
+      className={`project ${inView ? 'in-view' : ''}`}
+      style={{ ['--d' as string]: `${d}s` }}
       tabIndex={0}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -119,6 +125,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
         </div>
         <div className="thumb-viz">{p.visual}</div>
         <span className="thumb-cta">Explore</span>
+        <div className="thumb-curtain" aria-hidden />
 
         <div className="thumb-overlay">
           <p>{p.description}</p>
@@ -133,7 +140,10 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
       </div>
 
       <div className="project-meta">
-        <span className="project-num">{String(i + 1).padStart(2, '0')}</span>
+        <span className="project-num">
+          {i < 9 && '0'}
+          <CountUp value={String(i + 1)} delay={d + 0.3} />
+        </span>
         <div>
           <div className="project-title">{p.title}</div>
           <div className="project-kind">{p.kind}</div>

@@ -8,6 +8,7 @@ import Experience from './Experience';
 import BeyondCode from './BeyondCode';
 import Contact from './Contact';
 import Footer from './Footer';
+import Marquee from './Marquee';
 
 function App() {
   const scrollTo = useCallback((id: string) => {
@@ -29,6 +30,7 @@ function App() {
         <section id="hero">
           <Hero onScrollTo={scrollTo} />
         </section>
+        <Marquee items={['Kotlin Multiplatform', 'Jetpack Compose', 'SQLDelight', 'Clean Architecture', 'Android', 'iOS', 'Desktop', 'Gradle', 'Design Systems']} />
         <section id="projects" className="section">
           <Projects />
         </section>
@@ -38,6 +40,7 @@ function App() {
         <section id="beyond" className="section">
           <BeyondCode />
         </section>
+        <Marquee reverse items={["Let's build something that scales", 'Open to conversations', 'Compile once, run everywhere']} />
         <section id="contact" className="contact">
           <Contact />
         </section>

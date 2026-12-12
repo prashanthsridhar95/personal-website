@@ -41,13 +41,16 @@ export function CountUp({ value, delay = 0 }: { value: string; delay?: number })
 
 /** Text line that slides up from behind a mask. */
 export function MaskLine({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  // Observe the (unclipped) wrapper: the inner text starts hidden inside the mask,
+  // so the browser would never report it as visible.
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
   return (
-    <span className="mask-line">
+    <span ref={ref} className="mask-line">
       <motion.span
         style={{ display: 'inline-block' }}
         initial={{ y: '105%' }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true }}
+        animate={inView ? { y: 0 } : { y: '105%' }}
         transition={{ delay, duration: 0.85, ease: EASE }}
       >
         {children}

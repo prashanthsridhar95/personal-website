@@ -865,17 +865,17 @@ a.tag:hover,
 
 .step:last-child { padding-bottom: 0; }
 
-.step::after {
-  content: '';
+.step-line {
   position: absolute;
   left: calc(34px + 14px + 22px);
   top: 46px;
   bottom: 0;
   width: 1px;
-  background: var(--red-line);
+  background: linear-gradient(var(--red), var(--red-line));
+  transform-origin: top;
 }
 
-.step:last-child::after { display: none; }
+.step:last-child .step-line { display: none; }
 
 .step-num {
   font-family: var(--display);
@@ -1284,6 +1284,113 @@ a.tag:hover,
 .hero-cta .btn:hover svg,
 .contact-list a[download]:hover .icon-circle svg { animation: drop 0.7s ease-in-out infinite; }
 
+/* ── Section-level motion ── */
+
+main { overflow-x: clip; }
+
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--red);
+  color: #fff;
+  padding: 16px 0;
+  transform: rotate(-1.2deg);
+  margin: 28px -10px;
+  box-shadow: 0 10px 40px rgba(227, 18, 27, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+.marquee + .section,
+.marquee + .contact { border-top: none; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track.reverse { animation-direction: reverse; }
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+}
+
+.marquee-item {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.marquee-star {
+  font-size: 1.1rem;
+  animation: spin 6s linear infinite;
+  display: inline-block;
+}
+
+.thumb-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--red);
+  transform-origin: right;
+  pointer-events: none;
+}
+
+.in-view .thumb-curtain {
+  animation: curtain 0.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0s) + 0.15s);
+}
+
+/* Project drawings assemble piece by piece, then keep breathing */
+.thumb-viz svg > * {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.in-view .thumb-viz svg > * {
+  animation: vizIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0s) + 0.9s + var(--i, 0) * 0.06s);
+}
+
+.thumb-viz svg > *:nth-child(1) { --i: 0; }
+.thumb-viz svg > *:nth-child(2) { --i: 1; }
+.thumb-viz svg > *:nth-child(3) { --i: 2; }
+.thumb-viz svg > *:nth-child(4) { --i: 3; }
+.thumb-viz svg > *:nth-child(5) { --i: 4; }
+.thumb-viz svg > *:nth-child(6) { --i: 5; }
+.thumb-viz svg > *:nth-child(7) { --i: 6; }
+.thumb-viz svg > *:nth-child(8) { --i: 7; }
+.thumb-viz svg > *:nth-child(9) { --i: 8; }
+.thumb-viz svg > *:nth-child(10) { --i: 9; }
+.thumb-viz svg > *:nth-child(11) { --i: 10; }
+.thumb-viz svg > *:nth-child(12) { --i: 11; }
+.thumb-viz svg > *:nth-child(n + 13) { --i: 12; }
+
+.in-view .thumb-viz svg { animation: vizFloat 5s ease-in-out 2.5s infinite; }
+
+.in-view .thumb-headline {
+  animation: headIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--d, 0s) + 0.6s);
+}
+
+.quote-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--bg);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
 /* ── Micro-interactions ── */
 
 .btn:active,
@@ -1480,6 +1587,26 @@ a.tag:hover,
 
 @keyframes shine { to { left: 130%; } }
 
+@keyframes curtain { to { transform: scaleX(0); } }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@keyframes vizIn {
+  0% { transform: translateY(8px) scale(0); }
+  70% { transform: translateY(0) scale(1.12); }
+  100% { transform: none; }
+}
+
+@keyframes vizFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes headIn {
+  from { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(-10% -10% -10% -10%); }
+}
+
 @keyframes breathe {
   0%, 100% { opacity: 0.45; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.08); }
@@ -1501,7 +1628,10 @@ a.tag:hover,
   .spin-slow,
   .float,
   .twinkle,
-  .hero::before { animation: none; }
+  .thumb-viz svg > * { transform: none; }
+  .hero::before,
+  .marquee-track,
+  .in-view .thumb-viz svg { animation: none; }
   .thumb,
   .project:hover .thumb { transform: none; }
   .project:hover .thumb-headline,

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { DrawRule, SectionTitle } from './motion';
+import { DrawRule, SectionTitle, CountUp } from './motion';
+import { stagger, popIn } from './anim';
 import { SiLetterboxd } from 'react-icons/si';
 import type { ReactNode } from 'react';
 
@@ -83,16 +84,26 @@ export default function BeyondCode() {
           <motion.article
             key={i}
             className="beyond-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            style={{ transformPerspective: 1000, transformOrigin: 'bottom' }}
+            initial={{ opacity: 0, y: 50, rotateX: 28 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ delay: (i % 2) * 0.1, duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={{ delay: (i % 2) * 0.15, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
           >
             <div className="beyond-top">
-              <span className="beyond-num">0{i + 1}</span>
-              <span className="beyond-emoji" aria-hidden>
-                {card.emoji}
+              <span className="beyond-num">
+                0<CountUp value={String(i + 1)} delay={0.3} />
               </span>
+              <motion.span
+                className="beyond-emoji"
+                aria-hidden
+                initial={{ scale: 0, rotate: -40 }}
+                whileInView={{ scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 + (i % 2) * 0.15, type: 'spring', stiffness: 260, damping: 12 }}
+              >
+                {card.emoji}
+              </motion.span>
             </div>
             <h3 className="beyond-title">{card.title}</h3>
             <p className="beyond-text">{card.text}</p>
@@ -103,19 +114,25 @@ export default function BeyondCode() {
               </a>
             )}
 
-            <div className="beyond-tags">
+            <motion.div
+              className="beyond-tags"
+              variants={stagger(0.06)}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+            >
               {card.tags.map((tag) =>
                 tag.href ? (
-                  <a key={tag.label} className="tag" href={tag.href} target="_blank" rel="noreferrer">
+                  <motion.a key={tag.label} variants={popIn} className="tag" href={tag.href} target="_blank" rel="noreferrer">
                     {tag.label}
-                  </a>
+                  </motion.a>
                 ) : (
-                  <span key={tag.label} className="tag">
+                  <motion.span key={tag.label} variants={popIn} className="tag">
                     {tag.label}
-                  </span>
+                  </motion.span>
                 ),
               )}
-            </div>
+            </motion.div>
           </motion.article>
         ))}
       </div>

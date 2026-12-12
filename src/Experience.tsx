@@ -112,8 +112,15 @@ export default function Experience() {
                     transition={{ duration: 0.3 }}
                     style={{ overflow: 'hidden' }}
                   >
-                    {r.highlights.map((h) => (
-                      <li key={h}>{h}</li>
+                    {r.highlights.map((h, j) => (
+                      <motion.li
+                        key={h}
+                        initial={{ opacity: 0, x: -14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.15 + j * 0.08, duration: 0.45 }}
+                      >
+                        {h}
+                      </motion.li>
                     ))}
                   </motion.ul>
                 )}
@@ -152,6 +159,11 @@ export default function Experience() {
         >
           {PROCESS.map((s, i) => (
             <motion.li key={s.title} className="step" variants={slideIn}>
+              <motion.span
+                className="step-line"
+                aria-hidden
+                variants={{ hidden: { scaleY: 0 }, show: { scaleY: 1, transition: { delay: 0.3, duration: 0.6 } } }}
+              />
               <span className="step-num">0{i + 1}</span>
               <span className="icon-circle">{s.icon}</span>
               <div>
@@ -165,6 +177,14 @@ export default function Experience() {
 
       {/* Quote */}
       <motion.div className="band-col quote-col" {...fade} transition={{ ...fade.transition, delay: 0.2 }}>
+        <motion.div
+          className="quote-wipe"
+          aria-hidden
+          initial={{ scaleY: 1 }}
+          whileInView={{ scaleY: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ delay: 0.2, duration: 1, ease: [0.7, 0, 0.2, 1] }}
+        />
         <div style={{ position: 'relative' }}>
           <div className="quote-mark float" aria-hidden>
             “
@@ -182,12 +202,18 @@ export default function Experience() {
             Prashanth
           </motion.div>
         </div>
-        <div className="quote-foot">
+        <motion.div
+          className="quote-foot"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 1.1, duration: 0.6 }}
+        >
           Let's build something
           <br />
           that scales.
           <span className="spark twinkle">✦</span>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );

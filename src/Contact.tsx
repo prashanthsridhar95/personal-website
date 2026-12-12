@@ -92,8 +92,16 @@ export default function Contact() {
         ))}
       </motion.ul>
 
-      <motion.form ref={formRef} onSubmit={handleSubmit} className="form" {...fade(0.2)}>
-        <div className="form-row">
+      <motion.form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="form"
+        variants={stagger(0.1)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: '-60px' }}
+      >
+        <motion.div className="form-row" variants={slideIn}>
           <label>
             Name
             <input className="input" name="name" placeholder="Your name" required />
@@ -102,18 +110,18 @@ export default function Contact() {
             Email
             <input className="input" name="email" type="email" placeholder="you@email.com" required />
           </label>
-        </div>
-        <label>
+        </motion.div>
+        <motion.label variants={slideIn}>
           Subject
           <input className="input" name="subject" placeholder="What's it about?" />
-        </label>
-        <label>
+        </motion.label>
+        <motion.label variants={slideIn}>
           Message
           <textarea className="input" name="message" rows={5} placeholder="Tell me what you're building…" required />
-        </label>
-        <button type="submit" className="btn" disabled={sending}>
+        </motion.label>
+        <motion.button variants={slideIn} type="submit" className="btn" disabled={sending}>
           {sending ? 'Sending…' : 'Send message'} <FiSend size={14} />
-        </button>
+        </motion.button>
         <div className="form-status" role="status">
           {status === 'sent' && <span style={{ color: '#4ade80' }}>Message sent — I'll get back to you soon.</span>}
           {status === 'error' && <span className="red">Something went wrong. Try emailing me directly.</span>}

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CountUp, MaskLine } from './motion';
 import { FiGlobe } from 'react-icons/fi';
-import { NAV_ITEMS } from './nav';
+import { NAV_ITEMS, RESUME_URL } from './nav';
+import { FiDownload } from 'react-icons/fi';
 import { SOCIALS } from './socials';
 
 interface HeroProps {
@@ -112,7 +113,15 @@ export default function Hero({ onScrollTo }: HeroProps) {
               across Android, iOS &amp; Desktop. 7+ years crafting scalable mobile systems — fuelled by filter
               coffee and AR Rahman playlists.
             </motion.p>
-            <motion.div className="hero-meta" {...rise(0.75)}>
+            <motion.div className="hero-cta" {...rise(0.72)}>
+              <a className="btn" href={RESUME_URL} download>
+                Download Resume <FiDownload size={14} />
+              </a>
+              <button className="btn btn-ghost" onClick={() => onScrollTo('contact')}>
+                Get in touch
+              </button>
+            </motion.div>
+            <motion.div className="hero-meta" {...rise(0.8)}>
               <span className="hero-loc eyebrow">
                 <FiGlobe className="red" size={14} /> Coimbatore, India
               </span>

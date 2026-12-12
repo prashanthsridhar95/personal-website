@@ -1,6 +1,7 @@
 import { useState, useRef, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiArrowRight } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiArrowRight, FiDownload } from 'react-icons/fi';
+import { RESUME_URL } from './nav';
 import { FaLinkedinIn } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import { stagger, slideIn } from './anim';
@@ -10,6 +11,7 @@ const LINKS = [
   { icon: <FaLinkedinIn size={15} />, label: 'linkedin.com/in/prashanthsridhar95', href: 'https://linkedin.com/in/prashanthsridhar95' },
   { icon: <FiPhone size={16} />, label: '+91 80564 33341', href: 'tel:+918056433341' },
   { icon: <FiMapPin size={16} />, label: 'Coimbatore, Tamil Nadu' },
+  { icon: <FiDownload size={16} />, label: 'Download my resume (PDF)', href: RESUME_URL, download: true },
 ];
 
 const fade = (delay = 0) => ({
@@ -69,7 +71,12 @@ export default function Contact() {
         {LINKS.map((l) => (
           <motion.li key={l.label} variants={slideIn}>
             {l.href ? (
-              <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+              <a
+                href={l.href}
+                target={l.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                download={'download' in l ? true : undefined}
+              >
                 <span className="icon-circle">{l.icon}</span>
                 {l.label}
               </a>

@@ -444,7 +444,7 @@ a.tag:hover,
 
 .hero-right {
   justify-self: end;
-  width: min(100%, 250px);
+  width: min(100%, 290px);
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -466,6 +466,7 @@ a.tag:hover,
 }
 
 .hero-status {
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--text-3);
@@ -1236,6 +1237,53 @@ a.tag:hover,
 
 .footer-inner .hero-socials a { width: 30px; height: 30px; }
 
+/* ── Resume / CTA buttons ── */
+
+.hero-cta {
+  margin-top: 26px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--red);
+  color: #fff;
+}
+
+.nav-links { align-items: center; }
+
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.nav-resume:hover { background: var(--red); }
+
+.nav-resume svg,
+.hero-cta .btn svg { transition: transform 0.3s; }
+
+.nav-resume:hover svg,
+.hero-cta .btn:hover svg,
+.contact-list a[download]:hover .icon-circle svg { animation: drop 0.7s ease-in-out infinite; }
+
 /* ── Micro-interactions ── */
 
 .scroll-progress {
@@ -1250,6 +1298,7 @@ a.tag:hover,
 
 .mask-line {
   display: block;
+  width: max-content;
   overflow: hidden;
   padding-bottom: 0.04em;
 }
@@ -1350,7 +1399,7 @@ a.tag:hover,
 .btn:hover:not(:disabled)::after { animation: shine 0.8s ease-out; }
 
 .btn svg { transition: transform 0.3s; }
-.btn:hover:not(:disabled) svg { transform: translate(3px, -3px); }
+.btn[type='submit']:hover:not(:disabled) svg { transform: translate(3px, -3px); }
 
 .tag { transition: border-color 0.2s, color 0.2s, background 0.2s; }
 .tag:hover { background: rgba(227, 18, 27, 0.08); }
@@ -1407,6 +1456,11 @@ a.tag:hover,
 }
 
 @keyframes shine { to { left: 130%; } }
+
+@keyframes drop {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}
 
 @keyframes bob {
   0%, 100% { transform: translateY(-3px); }

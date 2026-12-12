@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
-import { NAV_ITEMS } from './nav';
+import { FiMenu, FiX, FiDownload } from 'react-icons/fi';
+import { NAV_ITEMS, RESUME_URL } from './nav';
 
 /** Slim sticky bar that slides in once the hero has scrolled away. */
 export default function Nav({ onScrollTo }: { onScrollTo: (id: string) => void }) {
@@ -40,6 +40,9 @@ export default function Nav({ onScrollTo }: { onScrollTo: (id: string) => void }
                   {item.label}
                 </button>
               ))}
+              <a className="nav-resume" href={RESUME_URL} download>
+                Resume <FiDownload size={12} />
+              </a>
             </nav>
             <button
               className="nav-burger"
@@ -65,6 +68,9 @@ export default function Nav({ onScrollTo }: { onScrollTo: (id: string) => void }
                     {item.label}
                   </button>
                 ))}
+                <a className="btn" href={RESUME_URL} download style={{ marginTop: 16 }}>
+                  Download Resume <FiDownload size={14} />
+                </a>
               </motion.nav>
             )}
           </AnimatePresence>

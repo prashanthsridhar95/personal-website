@@ -4,3 +4,5 @@ export const NAV_ITEMS = [
   { label: 'Life', id: 'beyond' },
   { label: 'Contact', id: 'contact' },
 ];
+
+export const RESUME_URL = '/Prashanth-Sridhar-Resume.pdf';

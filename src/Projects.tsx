@@ -9,7 +9,7 @@ import {
   DesignSystemVisual,
   GlobalSearchVisual,
 } from './visuals';
-import { DrawRule } from './motion';
+import { DrawRule, SectionTitle } from './motion';
 import { usePointerVars } from './anim';
 
 interface Project {
@@ -152,7 +152,7 @@ export default function Projects() {
   return (
     <div className="container">
       <div className="section-head">
-        <h2 className="h-section">Selected Projects</h2>
+        <SectionTitle>Selected Projects</SectionTitle>
         <DrawRule />
         <button className="arrow-link" onClick={() => setShowAll((s) => !s)} aria-expanded={showAll}>
           {showAll ? 'Show fewer' : 'View all projects'}

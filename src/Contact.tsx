@@ -2,6 +2,7 @@ import { useState, useRef, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiPhone, FiMapPin, FiSend, FiArrowRight, FiDownload } from 'react-icons/fi';
 import { RESUME_URL } from './nav';
+import { MaskLine } from './motion';
 import { FaLinkedinIn } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import { stagger, slideIn } from './anim';
@@ -46,9 +47,10 @@ export default function Contact() {
     <div className="container contact-grid">
       <motion.div {...fade()}>
         <h2 className="contact-title">
-          Let's work
-          <br />
-          together<span className="spark twinkle">✦</span>
+          <MaskLine>Let's work</MaskLine>
+          <MaskLine delay={0.1}>
+            together<span className="spark twinkle">✦</span>
+          </MaskLine>
         </h2>
         <p className="contact-lede">
           Got an idea, a project, or just want to debate the best biriyani in Coimbatore? I'm all ears.

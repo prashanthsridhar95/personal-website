@@ -70,8 +70,8 @@ export default function Hero({ onScrollTo }: HeroProps) {
         <motion.div
           className="hero-word"
           aria-hidden
-          initial={{ clipPath: 'inset(100% 0 0 0)', y: 40 }}
-          animate={{ clipPath: 'inset(0% 0 -10% 0)', y: 0 }}
+          initial={{ clipPath: 'inset(100% -5% -20% -5%)', y: 40 }}
+          animate={{ clipPath: 'inset(-20% -5% -20% -5%)', y: 0 }}
           transition={{ duration: 1.2, ease: [0.7, 0, 0.2, 1] }}
         >
           <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMin meet">

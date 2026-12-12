@@ -46,12 +46,22 @@ export function MaskLine({ children, delay = 0 }: { children: ReactNode; delay?:
       <motion.span
         style={{ display: 'inline-block' }}
         initial={{ y: '105%' }}
-        animate={{ y: 0 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true }}
         transition={{ delay, duration: 0.85, ease: EASE }}
       >
         {children}
       </motion.span>
     </span>
+  );
+}
+
+/** Section heading whose text slides up from a mask when scrolled into view. */
+export function SectionTitle({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="h-section">
+      <MaskLine>{children}</MaskLine>
+    </h2>
   );
 }
 

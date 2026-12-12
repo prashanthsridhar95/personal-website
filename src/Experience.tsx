@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { stagger, popIn, slideIn } from './anim';
+import { SectionTitle } from './motion';
 import { FiChevronRight, FiSearch, FiLayers, FiCode, FiSend, FiTrendingUp } from 'react-icons/fi';
 
 const ROLES = [
@@ -82,7 +83,7 @@ export default function Experience() {
     <div className="band">
       {/* Experience & skills */}
       <motion.div className="band-col" {...fade}>
-        <h2 className="h-section">Experience &amp; Skills</h2>
+        <SectionTitle>Experience &amp; Skills</SectionTitle>
 
         <div className="sub">Member Technical Staff · Zoho · Feb 2019 – Present</div>
         <p className="roles-note">The roles I've played along the way</p>
@@ -141,7 +142,7 @@ export default function Experience() {
 
       {/* Work process */}
       <motion.div className="band-col" {...fade} transition={{ ...fade.transition, delay: 0.1 }}>
-        <h2 className="h-section">Work Process</h2>
+        <SectionTitle>Work Process</SectionTitle>
         <motion.ol
           className="process"
           variants={stagger(0.14)}
@@ -173,8 +174,8 @@ export default function Experience() {
           </p>
           <motion.div
             className="quote-sign"
-            initial={{ clipPath: 'inset(0 100% 0 0)' }}
-            whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+            initial={{ clipPath: 'inset(-40% 100% -40% -15%)' }}
+            whileInView={{ clipPath: 'inset(-40% -15% -40% -15%)' }}
             viewport={{ once: true }}
             transition={{ delay: 0.5, duration: 1.4, ease: 'easeInOut' }}
           >

@@ -22,7 +22,7 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <ScrollProgress />
       <Nav onScrollTo={scrollTo} />
       <main>

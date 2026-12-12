@@ -1286,6 +1286,28 @@ a.tag:hover,
 
 /* ── Micro-interactions ── */
 
+.btn:active,
+.nav-resume:active,
+.tag:active,
+.icon-circle:active,
+.hero-socials a:active { transform: scale(0.95) !important; }
+
+.project:active .thumb { border-color: var(--red); }
+.beyond-card:active { background: rgba(227, 18, 27, 0.06); }
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 40% at 50% 45%, rgba(227, 18, 27, 0.22), transparent 70%);
+  animation: breathe 7s ease-in-out infinite;
+}
+
+.hero-top,
+.hero-stage { position: relative; z-index: 1; }
+
 .scroll-progress {
   position: fixed;
   inset: 0 0 auto 0;
@@ -1300,7 +1322,8 @@ a.tag:hover,
   display: block;
   width: max-content;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding: 0.06em 0.04em 0.06em 0;
+  margin: -0.06em 0;
 }
 
 .spin-slow { animation: spin 12s linear infinite; }
@@ -1457,6 +1480,11 @@ a.tag:hover,
 
 @keyframes shine { to { left: 130%; } }
 
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
 @keyframes drop {
   0%, 100% { transform: translateY(-2px); }
   50% { transform: translateY(2px); }
@@ -1467,12 +1495,17 @@ a.tag:hover,
   50% { transform: translateY(1px); }
 }
 
+/* Reduced motion: keep fades and hover feedback, drop looping and parallax motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  .spin-slow,
+  .float,
+  .twinkle,
+  .hero::before { animation: none; }
+  .thumb,
+  .project:hover .thumb { transform: none; }
+  .project:hover .thumb-headline,
+  .project:hover .thumb-viz { transform: none; }
 }
 
 /* ── Responsive ── */

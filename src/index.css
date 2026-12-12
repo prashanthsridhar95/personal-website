@@ -312,7 +312,7 @@ a.tag:hover,
   z-index: 0;
   left: max(var(--pad), calc((100vw - var(--max-w)) / 2 + var(--pad)));
   right: max(var(--pad), calc((100vw - var(--max-w)) / 2 + var(--pad)));
-  top: clamp(8px, 2vw, 24px);
+  top: clamp(24px, 4vw, 64px);
   pointer-events: none;
   user-select: none;
 }
@@ -362,7 +362,7 @@ a.tag:hover,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: 40px;
-  padding-top: clamp(120px, 17vw, 230px);
+  padding-top: clamp(160px, 22.5vw, 300px);
   padding-bottom: clamp(32px, 5vw, 56px);
 }
 
@@ -721,6 +721,12 @@ a.tag:hover,
   margin-bottom: 18px;
 }
 
+.roles-note {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  margin: -10px 0 8px;
+}
+
 .role {
   border-bottom: 1px solid var(--line);
 }
@@ -768,7 +774,6 @@ a.tag:hover,
 }
 
 .role-co .now {
-  margin-left: 8px;
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1262,7 +1267,7 @@ a.tag:hover,
     opacity: 0.9;
   }
 
-  .no-portrait .hero-grid { padding-top: 34vw; }
+  .no-portrait .hero-grid { padding-top: 40vw; }
 
   .hero-left { max-width: none; }
   .hero-right { justify-self: stretch; width: 100%; gap: 24px; }

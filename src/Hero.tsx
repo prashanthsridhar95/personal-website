@@ -48,8 +48,8 @@ export default function Hero({ onScrollTo }: HeroProps) {
     <div className={`hero ${hasPortrait ? "" : "no-portrait"}`}>
       <div className="container hero-top">
         <div className="hero-role eyebrow">
-          <div className="red">Mobile Platform Engineer</div>
-          <div style={{ color: 'var(--text-2)' }}>KMP Architect · Zoho</div>
+          <div className="red">Member Technical Staff</div>
+          <div style={{ color: 'var(--text-2)' }}>Zoho · Since 2019</div>
         </div>
         <nav className="hero-links" aria-label="Sections">
           {NAV_ITEMS.map((item) => (
@@ -72,9 +72,9 @@ export default function Hero({ onScrollTo }: HeroProps) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin meet">
-            <text x="0" y="262" fontSize="330" textLength="1000" lengthAdjust="spacingAndGlyphs">
-              PORTFOLIO
+          <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMin meet">
+            <text x="0" y="318" fontSize="412" textLength="1000" lengthAdjust="spacing">
+              HELLO!
             </text>
           </svg>
         </motion.div>
@@ -93,7 +93,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
         <div className="container hero-grid">
           <div className="hero-left">
             <motion.div className="hero-hello" {...rise(0.35)}>
-              Hello, I'm
+              this is
             </motion.div>
             <motion.h1 className="h-display hero-name" {...rise(0.45)}>
               Prashanth
@@ -101,7 +101,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
               Sridhar
             </motion.h1>
             <motion.div className="hero-title" {...rise(0.55)}>
-              Mobile Platform Engineer
+              Multiplatform Engineer
               <br />& KMP Architect
             </motion.div>
             <motion.p className="hero-bio" {...rise(0.65)}>

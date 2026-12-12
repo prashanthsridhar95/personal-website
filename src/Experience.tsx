@@ -4,7 +4,7 @@ import { FiChevronRight, FiSearch, FiLayers, FiCode, FiSend, FiTrendingUp } from
 
 const ROLES = [
   {
-    title: 'Mobile Platform Engineer & KMP Architect',
+    title: 'Multiplatform Engineer & KMP Architect',
     period: '2022 – Now',
     current: true,
     highlights: [
@@ -15,7 +15,7 @@ const ROLES = [
     ],
   },
   {
-    title: 'Technology Specialist — Android',
+    title: 'Technology Specialist',
     period: '2020 – 2022',
     highlights: [
       'Led development of high-impact modules — Gantt Chart and Spreadsheet View.',
@@ -24,7 +24,7 @@ const ROLES = [
     ],
   },
   {
-    title: 'Member Technical Staff',
+    title: 'Android Engineer',
     period: '2019 – 2020',
     highlights: [
       'Started as a fresh grad — shipped production features for Zoho Projects Android within weeks.',
@@ -83,7 +83,8 @@ export default function Experience() {
       <motion.div className="band-col" {...fade}>
         <h2 className="h-section">Experience &amp; Skills</h2>
 
-        <div className="sub">Zoho Corporation · Feb 2019 – Present</div>
+        <div className="sub">Member Technical Staff · Zoho · Feb 2019 – Present</div>
+        <p className="roles-note">The roles I've played along the way</p>
         {ROLES.map((r, i) => {
           const isOpen = open === i;
           return (
@@ -94,9 +95,11 @@ export default function Experience() {
                   {r.title}
                 </span>
                 <span className="role-period">{r.period}</span>
-                <span className="role-co" style={{ paddingLeft: 25 }}>
-                  Zoho{r.current && <span className="now">Current</span>}
-                </span>
+                {r.current && (
+                  <span className="role-co" style={{ paddingLeft: 25 }}>
+                    <span className="now">Current</span>
+                  </span>
+                )}
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (

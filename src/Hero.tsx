@@ -10,7 +10,7 @@ interface HeroProps {
 
 /**
  * Drop a portrait at public/portrait.jpg (tall crop, dark background works best).
- * Until then, the hero falls back to an outlined monogram.
+ * Until then, the centre of the hero stays empty.
  */
 const PORTRAIT_SRC = '/portrait.jpg';
 
@@ -45,7 +45,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
   }, []);
 
   return (
-    <div className="hero">
+    <div className={`hero ${hasPortrait ? "" : "no-portrait"}`}>
       <div className="container hero-top">
         <div className="hero-role eyebrow">
           <div className="red">Mobile Platform Engineer</div>
@@ -79,20 +79,16 @@ export default function Hero({ onScrollTo }: HeroProps) {
           </svg>
         </motion.div>
 
+        {hasPortrait && (
         <motion.div
           className="hero-portrait"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          {hasPortrait ? (
-            <img src={PORTRAIT_SRC} alt="Prashanth Sridhar" onError={() => setHasPortrait(false)} />
-          ) : (
-            <div className="hero-monogram" aria-hidden>
-              <span>PS</span>
-            </div>
-          )}
+          <img src={PORTRAIT_SRC} alt="Prashanth Sridhar" onError={() => setHasPortrait(false)} />
         </motion.div>
+        )}
 
         <div className="container hero-grid">
           <div className="hero-left">

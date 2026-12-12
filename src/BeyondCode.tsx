@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { SiLetterboxd } from 'react-icons/si';
 import type { ReactNode } from 'react';
 
@@ -12,35 +13,25 @@ interface Card {
   title: ReactNode;
   text: ReactNode;
   tags: Tag[];
-  accent: string;
   link?: { href: string; label: string };
 }
-
-const linkStyle = (color: string) => ({
-  color,
-  textDecoration: 'none' as const,
-  borderBottom: `1px solid ${color}40`,
-  transition: 'border-color 0.2s',
-  fontWeight: 500 as const,
-});
 
 const CARDS: Card[] = [
   {
     emoji: '🍔',
     title: 'Foodie at Heart',
-    text: <>From Coimbatore's street-side kaalan to Chettinad spreads — a sucker for a perfect burger (recent favourite: <a href="https://www.instagram.com/smashguys.in/" target="_blank" rel="noreferrer" style={linkStyle('#FF8A65')}>Smash Guys</a>), great biriyani, and filter coffee that hits different. Swiggy over Zomato, any day.</>,
+    text: <>From Coimbatore's street-side kaalan to Chettinad spreads — a sucker for a perfect burger (recent favourite: <a href="https://www.instagram.com/smashguys.in/" target="_blank" rel="noreferrer">Smash Guys</a>), great biriyani, and filter coffee that hits different. Swiggy over Zomato, any day.</>,
     tags: [
       { label: 'Burgers', href: 'https://en.wikipedia.org/wiki/Hamburger' },
       { label: 'Biriyani', href: 'https://en.wikipedia.org/wiki/Biryani' },
       { label: 'Filter Coffee', href: 'https://en.wikipedia.org/wiki/Indian_filter_coffee' },
       { label: 'Smash Guys', href: 'https://www.instagram.com/smashguys.in/' },
     ],
-    accent: '#FF8A65',
   },
   {
     emoji: '🎬',
-    title: <>Cinema Payyan <span style={{ fontWeight: 400, fontSize: '0.8rem', color: 'var(--text-dim)' }}>(Not <a href="https://cinemapayyan.com" target="_blank" rel="noreferrer" style={linkStyle('#64B5F6')}>him</a>. Though he's my brother 😜)</span></>,
-    text: <>You can find me at <a href="https://maps.app.goo.gl/vY5gbPvwKufQewGg6" target="_blank" rel="noreferrer" style={linkStyle('#64B5F6')}>Broadway cinemas</a> almost every weekend. Tamil cinema, Hollywood, auteur films — if it's on the big screen, I'm there. Recent favourite — <a href="https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)" target="_blank" rel="noreferrer" style={linkStyle('#64B5F6')}>The Odyssey</a>. Also a total sucker for Premium Large Formats — there's something about watching a film the way it was meant to be seen. Currently hunting PLF screens across India; have checked off IMAX with Laser, EPIQ, and HyperX so far. The list keeps growing.</>,
+    title: <>Cinema Payyan <small>(Not <a href="https://cinemapayyan.com" target="_blank" rel="noreferrer">him</a>. Though he's my brother 😜)</small></>,
+    text: <>You can find me at <a href="https://maps.app.goo.gl/vY5gbPvwKufQewGg6" target="_blank" rel="noreferrer">Broadway cinemas</a> almost every weekend. Tamil cinema, Hollywood, auteur films — if it's on the big screen, I'm there. Recent favourite — <a href="https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)" target="_blank" rel="noreferrer">The Odyssey</a>. Also a total sucker for Premium Large Formats — there's something about watching a film the way it was meant to be seen. Currently hunting PLF screens across India; have checked off IMAX with Laser, EPIQ, and HyperX so far. The list keeps growing.</>,
     tags: [
       { label: 'Broadway Cinemas', href: 'https://maps.app.goo.gl/vY5gbPvwKufQewGg6' },
       { label: 'The Odyssey', href: 'https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)' },
@@ -48,7 +39,6 @@ const CARDS: Card[] = [
       { label: 'HyperX' },
       { label: 'IMAX with Laser' },
     ],
-    accent: '#64B5F6',
     link: {
       href: 'https://letterboxd.com/prashanth_s95/diary/',
       label: 'My Letterboxd →',
@@ -64,7 +54,6 @@ const CARDS: Card[] = [
       { label: 'IPL 2023 Final', href: 'https://en.wikipedia.org/wiki/2023_IPL_final' },
       { label: 'Chepauk', href: 'https://en.wikipedia.org/wiki/M._A._Chidambaram_Stadium' },
     ],
-    accent: '#FFD54F',
   },
   {
     emoji: '🎵',
@@ -76,140 +65,57 @@ const CARDS: Card[] = [
       { label: 'Live Concerts' },
       { label: 'BGMs' },
     ],
-    accent: '#F48FB1',
   },
 ];
 
 export default function BeyondCode() {
   return (
     <div className="container">
-      <div className="section-label">
-        <span className="section-num" style={{ color: 'var(--c-beyond)' }}>05</span>
-        <span className="section-name">Beyond Code</span>
-        <div className="section-line" />
+      <div className="section-head">
+        <h2 className="h-section">Beyond the Code</h2>
+        <div className="rule" />
+        <span className="aside">Food · Films · Fandom</span>
       </div>
-
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="heading-lg"
-        style={{ marginBottom: 12 }}
-      >
-        When I'm not coding<span style={{ color: 'var(--c-beyond)' }}>.</span>
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1, duration: 0.5 }}
-        style={{
-          fontSize: '0.85rem',
-          color: 'var(--text-dim)',
-          marginBottom: 40,
-        }}
-      >
-        Spoiler: it mostly involves food, films, and fandom.
-      </motion.p>
 
       <div className="beyond-grid">
         {CARDS.map((card, i) => (
-          <motion.div
-            key={card.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.06, duration: 0.4 }}
+          <motion.article
+            key={i}
             className="beyond-card"
-            style={{ borderTop: `2px solid ${card.accent}` }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ delay: (i % 2) * 0.1, duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
           >
-            {/* Big emoji */}
-            <div style={{ fontSize: '2rem', marginBottom: 12 }}>{card.emoji}</div>
-
-            <h3
-              style={{
-                fontFamily: 'var(--heading)',
-                fontSize: '1.05rem',
-                fontWeight: 700,
-                color: 'var(--text)',
-                marginBottom: 10,
-                letterSpacing: '-0.3px',
-              }}
-            >
-              {card.title}
-            </h3>
-
-            <p
-              style={{
-                fontSize: '0.85rem',
-                lineHeight: 1.7,
-                color: 'var(--text-secondary)',
-                marginBottom: 16,
-              }}
-            >
-              {card.text}
-            </p>
+            <div className="beyond-top">
+              <span className="beyond-num">0{i + 1}</span>
+              <span className="beyond-emoji" aria-hidden>
+                {card.emoji}
+              </span>
+            </div>
+            <h3 className="beyond-title">{card.title}</h3>
+            <p className="beyond-text">{card.text}</p>
 
             {card.link && (
-              <a
-                href={card.link.href}
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontFamily: 'var(--mono)',
-                  fontSize: '0.7rem',
-                  fontWeight: 600,
-                  color: card.accent,
-                  marginBottom: 16,
-                  transition: 'opacity 0.2s',
-                }}
-              >
-                <SiLetterboxd size={13} />
-                {card.link.label}
+              <a className="arrow-link" href={card.link.href} target="_blank" rel="noreferrer" style={{ color: 'var(--red-2)' }}>
+                <SiLetterboxd size={14} /> {card.link.label.replace(' →', '')} <FiArrowUpRight size={14} />
               </a>
             )}
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {card.tags.map((tag) => {
-                const tagStyle = {
-                  fontFamily: 'var(--mono)',
-                  fontSize: '0.62rem',
-                  color: 'var(--text-dim)',
-                  padding: '3px 8px',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius)',
-                  textDecoration: 'none' as const,
-                  cursor: tag.href ? 'pointer' : 'default',
-                  transition: 'all 0.2s',
-                };
-                return tag.href ? (
-                  <a
-                    key={tag.label}
-                    href={tag.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="tag-pop"
-                    style={tagStyle}
-                  >
+            <div className="beyond-tags">
+              {card.tags.map((tag) =>
+                tag.href ? (
+                  <a key={tag.label} className="tag" href={tag.href} target="_blank" rel="noreferrer">
                     {tag.label}
                   </a>
                 ) : (
-                  <span
-                    key={tag.label}
-                    className="tag-pop"
-                    style={tagStyle}
-                  >
+                  <span key={tag.label} className="tag">
                     {tag.label}
                   </span>
-                );
-              })}
+                ),
+              )}
             </div>
-          </motion.div>
+          </motion.article>
         ))}
       </div>
     </div>

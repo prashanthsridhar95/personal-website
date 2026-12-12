@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa';
-import { HiOutlineMail } from 'react-icons/hi';
-import { SiLetterboxd } from 'react-icons/si';
-import ParticleNetwork from './ParticleNetwork';
+import { FiGlobe } from 'react-icons/fi';
+import { NAV_ITEMS } from './nav';
+import { SOCIALS } from './socials';
 
 interface HeroProps {
   onScrollTo: (id: string) => void;
 }
+
+/**
+ * Drop a portrait at public/portrait.jpg (tall crop, dark background works best).
+ * Until then, the hero falls back to an outlined monogram.
+ */
+const PORTRAIT_SRC = '/portrait.jpg';
 
 const STATUS_LINES = [
   'shipping KMP modules',
@@ -17,244 +22,143 @@ const STATUS_LINES = [
   'optimizing Gradle builds',
 ];
 
+const STATS = [
+  { num: '7+', label: ['Years', 'experience'] },
+  { num: '3', label: ['Platforms,', 'one codebase'] },
+  { num: '50%', label: ['Less dev time', 'with shared KMP'] },
+];
+
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] as const },
+});
+
 export default function Hero({ onScrollTo }: HeroProps) {
   const [statusIdx, setStatusIdx] = useState(0);
+  const [hasPortrait, setHasPortrait] = useState(true);
 
   useEffect(() => {
-    const id = setInterval(
-      () => setStatusIdx((i) => (i + 1) % STATUS_LINES.length),
-      2800,
-    );
+    const id = setInterval(() => setStatusIdx((i) => (i + 1) % STATUS_LINES.length), 2800);
     return () => clearInterval(id);
   }, []);
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParticleNetwork />
-      <div
-        style={{
-          minHeight: '100dvh',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '64px clamp(20px, 5vw, 60px) 80px',
-          maxWidth: 'var(--max-w)',
-          margin: '0 auto',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-      {/* Monospace label */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        style={{
-          fontFamily: 'var(--mono)',
-          fontSize: '0.72rem',
-          fontWeight: 600,
-          letterSpacing: '3px',
-          color: 'var(--accent)',
-          textTransform: 'uppercase',
-          marginBottom: 24,
-        }}
-      >
-        Mobile Platform Engineer & KMP Architect
-      </motion.div>
-
-      {/* Name */}
-      <motion.h1
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15, duration: 0.6 }}
-        className="heading-xl"
-        style={{ marginBottom: 24 }}
-      >
-        Prashanth
-        <br />
-        Sridhar
-        <span style={{ color: 'var(--accent)', animation: 'accent-pulse 3s ease-in-out infinite' }}>
-          .
-        </span>
-      </motion.h1>
-
-      {/* Subtitle with personality */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.35, duration: 0.5 }}
-        style={{
-          fontSize: 'clamp(1rem, 2vw, 1.15rem)',
-          color: 'var(--text-secondary)',
-          maxWidth: 520,
-          lineHeight: 1.7,
-          marginBottom: 24,
-        }}
-      >
-        Building the shared framework that powers{' '}
-        <a href="https://www.zoho.com/projects/" target="_blank" rel="noreferrer" style={{ color: 'var(--text)', fontWeight: 600, textDecoration: 'none', borderBottom: '1px solid var(--text-dim)', transition: 'border-color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent)'} onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--text-dim)'}>Zoho Projects</a>{' '}
-        across every platform. 7+ years crafting scalable mobile systems —
-        fueled by filter coffee and AR Rahman playlists.
-      </motion.p>
-
-      {/* Kotlin code snippet — rotating status */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        style={{
-          fontFamily: 'var(--mono)',
-          fontSize: '0.72rem',
-          color: 'var(--text-dim)',
-          marginBottom: 32,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 0,
-        }}
-      >
-        <span style={{ color: '#CC7832' }}>val&nbsp;</span>
-        <span style={{ color: 'var(--text-secondary)' }}>status</span>
-        <span style={{ color: 'var(--text-dim)' }}>&nbsp;=&nbsp;</span>
-        <span style={{ color: '#6A8759' }}>"</span>
-        <motion.span
-          key={statusIdx}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.3 }}
-          style={{ color: '#6A8759' }}
-        >
-          {STATUS_LINES[statusIdx]}
-        </motion.span>
-        <span style={{ color: '#6A8759' }}>"</span>
-        <span
-          style={{
-            color: 'var(--accent)',
-            animation: 'blink 1s step-end infinite',
-            marginLeft: 1,
-          }}
-        >
-          ▎
-        </span>
-      </motion.div>
-
-      {/* Divider line */}
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ delay: 0.6, duration: 0.6 }}
-        style={{
-          width: '100%',
-          maxWidth: 520,
-          height: 1,
-          background: 'var(--border)',
-          transformOrigin: 'left',
-          marginBottom: 24,
-        }}
-      />
-
-      {/* Location + Social links */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.75, duration: 0.5 }}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          maxWidth: 520,
-          flexWrap: 'wrap',
-          gap: 16,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: 'var(--mono)',
-            fontSize: '0.72rem',
-            color: 'var(--text-dim)',
-            letterSpacing: '1px',
-          }}
-        >
-          📍 Coimbatore, India
-        </span>
-
-        <div style={{ display: 'flex', gap: 8 }}>
-          {[
-            { icon: <FaLinkedinIn size={14} />, href: 'https://linkedin.com/in/prashanthsridhar95', label: 'LinkedIn', color: '#00D4FF' },
-            { icon: <FaFacebookF size={14} />, href: 'https://facebook.prashanthsridhar.com', label: 'Facebook', color: '#A855F7' },
-            { icon: <FaInstagram size={14} />, href: 'https://instagram.prashanthsridhar.com', label: 'Instagram', color: '#FF2D78' },
-            { icon: <HiOutlineMail size={15} />, href: 'mailto:hello@prashanthsridhar.com', label: 'Email', color: '#FF6B35' },
-            { icon: <SiLetterboxd size={14} />, href: 'https://letterboxd.com/prashanth_s95/diary/', label: 'Letterboxd', color: '#FFD700' },
-          ].map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={link.label}
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--border)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-dim)',
-                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-                transform: 'translateY(0)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = link.color;
-                e.currentTarget.style.borderColor = link.color + '50';
-                e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-                e.currentTarget.style.boxShadow = `0 6px 20px ${link.color}20`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--text-dim)';
-                e.currentTarget.style.borderColor = 'var(--border)';
-                e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-            >
-              {link.icon}
-            </a>
-          ))}
+    <div className="hero">
+      <div className="container hero-top">
+        <div className="hero-role eyebrow">
+          <div className="red">Mobile Platform Engineer</div>
+          <div style={{ color: 'var(--text-2)' }}>KMP Architect · Zoho</div>
         </div>
-      </motion.div>
+        <nav className="hero-links" aria-label="Sections">
+          {NAV_ITEMS.map((item) => (
+            <button key={item.id} onClick={() => onScrollTo(item.id)}>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        <div className="hero-avail eyebrow" style={{ color: 'var(--text-2)' }}>
+          Open to conversations <span className="spark">✦</span>
+        </div>
+      </div>
 
-      {/* Scroll indicator */}
-      <motion.button
-        onClick={() => onScrollTo('about')}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        style={{
-          position: 'absolute',
-          bottom: 32,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          fontFamily: 'var(--mono)',
-          fontSize: '0.6rem',
-          color: 'var(--accent)',
-          letterSpacing: '2px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 8,
-        }}
-      >
-        <span>SCROLL</span>
+      <div className="hero-stage">
+        {/* The giant backdrop word — SVG textLength makes it span the container exactly */}
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          style={{ width: 1, height: 24, background: 'var(--accent)' }}
-        />
-      </motion.button>
-    </div>
+          className="hero-word"
+          aria-hidden
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin meet">
+            <text x="0" y="262" fontSize="330" textLength="1000" lengthAdjust="spacingAndGlyphs">
+              PORTFOLIO
+            </text>
+          </svg>
+        </motion.div>
+
+        <motion.div
+          className="hero-portrait"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          {hasPortrait ? (
+            <img src={PORTRAIT_SRC} alt="Prashanth Sridhar" onError={() => setHasPortrait(false)} />
+          ) : (
+            <div className="hero-monogram" aria-hidden>
+              <span>PS</span>
+            </div>
+          )}
+        </motion.div>
+
+        <div className="container hero-grid">
+          <div className="hero-left">
+            <motion.div className="hero-hello" {...rise(0.35)}>
+              Hello, I'm
+            </motion.div>
+            <motion.h1 className="h-display hero-name" {...rise(0.45)}>
+              Prashanth
+              <br />
+              Sridhar
+            </motion.h1>
+            <motion.div className="hero-title" {...rise(0.55)}>
+              Mobile Platform Engineer
+              <br />& KMP Architect
+            </motion.div>
+            <motion.p className="hero-bio" {...rise(0.65)}>
+              I build the shared Kotlin Multiplatform framework that powers{' '}
+              <a href="https://www.zoho.com/projects/" target="_blank" rel="noreferrer">
+                Zoho Projects
+              </a>{' '}
+              across Android, iOS &amp; Desktop. 7+ years crafting scalable mobile systems — fuelled by filter
+              coffee and AR Rahman playlists.
+            </motion.p>
+            <motion.div className="hero-meta" {...rise(0.75)}>
+              <span className="hero-loc eyebrow">
+                <FiGlobe className="red" size={14} /> Coimbatore, India
+              </span>
+              <div className="hero-socials">
+                {SOCIALS.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="hero-right">
+            <motion.div className="hero-motto" {...rise(0.6)}>
+              <span className="icon-circle">✦</span>
+              <div>
+                Compile once,
+                <br />
+                run everywhere.
+                <div className="hero-status" aria-live="polite">
+                  <b>now:</b> {STATUS_LINES[statusIdx]}
+                  <span className="cursor" />
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div className="stats" {...rise(0.75)}>
+              {STATS.map((s) => (
+                <div key={s.num} className="stat">
+                  <span className="stat-num">{s.num}</span>
+                  <span className="stat-label">
+                    {s.label[0]}
+                    <br />
+                    {s.label[1]}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

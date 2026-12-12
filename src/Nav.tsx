@@ -31,8 +31,8 @@ export default function Nav({ onScrollTo }: { onScrollTo: (id: string) => void }
           transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
         >
           <div className="container nav-inner">
-            <button className="nav-logo" onClick={() => go('hero')}>
-              PRASHANTH<span className="red">.</span>
+            <button className="nav-logo" onClick={() => go('hero')} aria-label="Prashanth Sridhar — back to top">
+              PS<span className="red">.</span>
             </button>
             <nav className="nav-links" aria-label="Sections">
               {NAV_ITEMS.map((item) => (

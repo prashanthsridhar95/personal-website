@@ -59,12 +59,13 @@ const SKILLS = [
   'Espresso · JUnit',
   'l10n / i18n',
   'Design Patterns',
+  'AI-Assisted Dev (Claude)',
 ];
 
 const PROCESS = [
   { icon: <FiSearch size={17} />, title: 'Discover', text: 'Understand the product, its users, and the platform constraints.' },
   { icon: <FiLayers size={17} />, title: 'Architect', text: 'Draw module boundaries, data flow, and the shared API surface.' },
-  { icon: <FiCode size={17} />, title: 'Build', text: 'Shared Kotlin first, thin platform glue, tests alongside.' },
+  { icon: <FiCode size={17} />, title: 'Build', text: 'Shared Kotlin first, thin platform glue, tests alongside — with Claude as my AI pair programmer.' },
   { icon: <FiSend size={17} />, title: 'Ship', text: 'Review, tune the Gradle build, and release across every platform.' },
   { icon: <FiTrendingUp size={17} />, title: 'Evolve', text: 'Measure, refactor, mentor — and scale it to the next product.' },
 ];

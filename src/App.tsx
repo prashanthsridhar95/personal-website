@@ -9,6 +9,7 @@ import BeyondCode from './BeyondCode';
 import Contact from './Contact';
 import Footer from './Footer';
 import Marquee from './Marquee';
+import AIWorkflow from './AIWorkflow';
 
 function App() {
   const scrollTo = useCallback((id: string) => {
@@ -30,12 +31,15 @@ function App() {
         <section id="hero">
           <Hero onScrollTo={scrollTo} />
         </section>
-        <Marquee items={['Kotlin Multiplatform', 'Jetpack Compose', 'SQLDelight', 'Clean Architecture', 'Android', 'iOS', 'Desktop', 'Gradle', 'Design Systems']} />
+        <Marquee items={['Kotlin Multiplatform', 'Jetpack Compose', 'SQLDelight', 'Clean Architecture', 'Android', 'iOS', 'Desktop', 'Gradle', 'Design Systems', 'AI-Assisted Development']} />
         <section id="projects" className="section">
           <Projects />
         </section>
         <section id="experience">
           <Experience />
+        </section>
+        <section id="ai" className="section">
+          <AIWorkflow />
         </section>
         <section id="beyond" className="section">
           <BeyondCode />

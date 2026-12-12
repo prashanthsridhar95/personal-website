@@ -117,7 +117,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
               <a href="https://www.zoho.com/projects/" target="_blank" rel="noreferrer">
                 Zoho Projects
               </a>{' '}
-              across Android, iOS &amp; Desktop. 7+ years crafting scalable mobile systems — fuelled by filter
+              across Android, iOS &amp; Desktop. 7+ years crafting scalable mobile systems, now with AI in the loop — fuelled by filter
               coffee and AR Rahman playlists.
             </motion.p>
             <motion.div className="hero-cta" {...rise(0.72)}>
